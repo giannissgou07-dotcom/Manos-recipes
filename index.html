@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Οι Συνταγές του Μάνου</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+  <h1>🍝 Οι Συνταγές του Μάνου</h1>
+  <button id="addBtn" onclick="showForm()" style="display:none;">
+    ➕ Νέα Συνταγή
+  </button>
+</header>
+
+<!-- SEARCH -->
+<input id="search" placeholder="🔍 Αναζήτηση..." oninput="searchRecipes(this.value)">
+
+<!-- FORM -->
+<div id="formBox" class="hidden">
+  <h2>Νέα Συνταγή</h2>
+
+  <input id="title" placeholder="Τίτλος">
+
+  <select id="category">
+    <option value="Φαγητό">🍽️ Φαγητό</option>
+    <option value="Γλυκό">🍰 Γλυκό</option>
+    <option value="Γρήγορο">⚡ Γρήγορο</option>
+    <option value="Υγιεινό">🥗 Υγιεινό</option>
+  </select>
+
+  <textarea id="ingredients" placeholder="Υλικά"></textarea>
+  <textarea id="steps" placeholder="Εκτέλεση"></textarea>
+
+  <button onclick="addRecipe()">Αποθήκευση</button>
+  <button onclick="hideForm()">Άκυρο</button>
+</div>
+
+<main>
+  <div id="recipes"></div>
+</main>
+
+<script src="script.js"></script>
+</body>
+</html>
